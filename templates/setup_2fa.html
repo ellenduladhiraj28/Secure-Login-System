@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Setup 2FA – SecureApp{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-title">Setup Two-Factor Auth</div>
+  <div class="card-sub">Scan the QR code with Google Authenticator or Authy</div>
+
+  <div style="text-align:center;">
+    <div class="qr-wrapper">
+      <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code">
+    </div>
+  </div>
+
+  <p style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:4px;">
+    Or enter this secret key manually:
+  </p>
+  <div class="secret-box">{{ secret }}</div>
+
+  <hr class="divider">
+
+  <form method="POST" action="/setup-2fa">
+    <div class="field">
+      <label>Enter the 6-digit code to confirm</label>
+      <input type="text" name="token" placeholder="000000" maxlength="6"
+             pattern="\d{6}" inputmode="numeric" required autofocus
+             style="font-family:'Share Tech Mono',monospace;font-size:24px;text-align:center;letter-spacing:6px;">
+    </div>
+    <button type="submit" class="btn btn-primary">ACTIVATE 2FA →</button>
+  </form>
+
+  <div class="link-row">
+    <a href="/dashboard">← Cancel</a>
+  </div>
+</div>
+{% endblock %}

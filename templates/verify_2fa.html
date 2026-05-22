@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}2FA Verify – SecureApp{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-title">Two-Factor Authentication</div>
+  <div class="card-sub">Enter the 6-digit code from your authenticator app</div>
+
+  <form method="POST" action="/verify-2fa">
+    <div class="field">
+      <label>Authentication Code</label>
+      <input type="text" name="token" placeholder="000000" maxlength="6"
+             pattern="\d{6}" inputmode="numeric" required autofocus
+             style="font-family:'Share Tech Mono',monospace;font-size:28px;text-align:center;letter-spacing:8px;">
+    </div>
+    <button type="submit" class="btn btn-primary">VERIFY →</button>
+  </form>
+
+  <div class="link-row">
+    <a href="/login">← Back to login</a>
+  </div>
+</div>
+{% endblock %}

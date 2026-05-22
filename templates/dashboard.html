@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – SecureApp{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-title">Welcome, {{ user.username }}</div>
+  <div class="card-sub">You are authenticated and inside the secure zone</div>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="label">Username</div>
+      <div class="value">{{ user.username }}</div>
+    </div>
+    <div class="info-box">
+      <div class="label">Email</div>
+      <div class="value">{{ user.email }}</div>
+    </div>
+    <div class="info-box">
+      <div class="label">User ID</div>
+      <div class="value">#{{ user.id }}</div>
+    </div>
+    <div class="info-box">
+      <div class="label">2FA Status</div>
+      <div class="value">
+        {% if user.two_fa_enabled %}
+          <span class="badge badge-on">✔ ENABLED</span>
+        {% else %}
+          <span class="badge badge-off">✗ DISABLED</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  {% if not user.two_fa_enabled %}
+    <a href="/setup-2fa" class="btn btn-ghost" style="margin-bottom:12px;">🔑 Enable Two-Factor Auth</a>
+  {% else %}
+    <form method="POST" action="/disable-2fa" style="margin-bottom:12px;">
+      <button type="submit" class="btn btn-danger">Remove 2FA</button>
+    </form>
+  {% endif %}
+
+  <a href="/logout" class="btn btn-ghost">⏻ Sign Out</a>
+</div>
+{% endblock %}

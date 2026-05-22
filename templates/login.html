@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login – SecureApp{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-title">Sign In</div>
+  <div class="card-sub">Enter your credentials to access the system</div>
+
+  <form method="POST" action="/login" autocomplete="off">
+    <div class="field">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="your_username" required autofocus autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn btn-primary">ACCESS SYSTEM →</button>
+  </form>
+
+  <div class="link-row">
+    No account? <a href="/register">Create one</a>
+  </div>
+</div>
+{% endblock %}
